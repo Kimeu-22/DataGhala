@@ -1,0 +1,57 @@
+﻿@model IEnumerable<DataGhala.Models.Subject>;
+
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+</head>
+<body>
+    <h1>DataGhala,the future of Technology</h1>
+    <form method="get" asp-action="Display">
+        <p>
+            <input required type="search" placeholder="Enter ID Number or Name..." value="@ViewData["GetIndividualsDetails"]" name="IndSearch" style="width:60%;" />
+            <input type="submit" value="Search" class="btn btn-primary" />
+        </p>
+
+    </form>
+    <!--Where to modify the display format for user view-->
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-12 col-xs-6 border-primary mb-3">
+                <div class="card mb-3" style="max-width: 100%;">
+                    <div class="row g-0">
+                        <div class="col-md-12">
+                            <div class="card-header text-white bg-info">
+                                <p class="card-text">
+                                    <h2 class="card-title">
+                                        @item.SubjectName
+                                        @if (User.Identity.IsAuthenticated && User.IsInRole("Admin"))
+                                        {
+                        <a class="text-white float-right" asp-action="Edit" asp-route-id="@item.Id"><i class="bi bi-pencil-square"></i></a>}
+                                    </h2>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="card-body">
+                                <p class="card-text"><b>Unique ID: </b>@item.UniqueId</p>
+                                <p class="card-text"><b>Object of Publication: </b>@item.NatureOfTransaction</p>
+                                <p class="card-text"><b>Author: </b>@item.Author</p>
+                                <p class="card-text"><b>Published Details: </b>@item.PublicationDetails</p>
+                                <p class="card-text"><b>Publisher: </b>@item.Publisher</p>
+                                <p class="card-text"><b>Source: </b>@item.Source</p>
+                            </div>
+                        </div>
+                    </div>
+                    <hr />
+                </div>
+            </div>
+         }
+    </div>
+</body>
+</html>
