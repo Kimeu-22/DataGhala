@@ -25,10 +25,12 @@ namespace DataGhala.Controllers
         public async Task<IActionResult> Display (string IndSearch)
         {
             ViewData["GetIndividualsDetails"] = IndSearch;
+            ViewBag.Showlist = false;
             var indquery = from x in _context.Subject select x;
 
             if (!string.IsNullOrEmpty(IndSearch))
             {
+                ViewBag.Showlist = true;
                 indquery = indquery.Where(x => x.UniqueId.Contains(IndSearch) || x.SubjectName.Contains(IndSearch));
 
             }
