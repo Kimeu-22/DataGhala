@@ -24,7 +24,7 @@ namespace DataGhala.Controllers
         [HttpGet] //Action to post data to a field for display for the user 
         public async Task<IActionResult> Display (string IndSearch)
         {
-            ViewData["GetIndividualsDetails"] = IndSearch;
+            ViewData["GetSubjectDetails"] = IndSearch;
             ViewBag.Showlist = false;
             var indquery = from x in _context.Subject select x;
 
