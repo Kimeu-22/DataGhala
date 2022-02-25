@@ -1,0 +1,144 @@
+﻿@model IEnumerable<DataGhala2.Models.Subject>;
+
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link href="~/css/style.css" rel="stylesheet">
+    <link href="~/css/site.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Roboto:300,300i,400,400i,500,500i,700,700i&display=swap" rel="stylesheet">
+
+    <!--Font Awesome icons-->
+    <link href="" rel="stylesheet"> 
+
+    <!-- Vendor CSS Files -->
+    <link href="~/vendor/animate.css/animate.min.css" rel="stylesheet">
+    <link href="~/vendor/aos/aos.css" rel="stylesheet">
+    <link href="~/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="~/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+    <link href="~/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
+    <link href="~/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+    <link href="~/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+    <style>
+        .container{
+            position: relative;
+            margin: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="container1">
+            <div class="split-left">
+                <h1>DataGhala,the future of Technology</h1>
+                <form method="get" asp-action="Display">
+                    <p>
+                        <input required type="search" placeholder="Enter ID Number or Name..." value="@ViewData["GetSubjectDetails"]" name="IndSearch" style="width:60%;" />
+                        <input type="submit" value="Search" class="btn btn-primary" />
+                    </p>
+                </form>
+                <br />
+                @if (ViewBag.Showlist)
+                {
+                    @foreach (var item in Model)
+                    {
+                        <div class="col-md-12 col-xs-6 border-primary mb-3">
+                            <div class="card mb-3" style="max-width: 100%;">
+                                <div class="row g-0">
+                                    <div class="col-md-12">
+                                        <div class="card-header text-white bg-info">
+                                            <p class="card-text">
+                                                <h2 class="card-title">
+                                                    @item.SubjectName
+                                                    @if (User.Identity.IsAuthenticated && User.IsInRole("Admin"))
+                                                    {
+                                                        <a class="text-white float-right" asp-action="Edit" asp-route-id="@item.Id"><i class="bi bi-pencil-square"></i></a>}
+                                                </h2>
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="card-body">
+                                            <p class="card-text"><b>Unique ID: </b>@item.UniqueId</p>
+                                            <p class="card-text"><b>Object of Publication: </b>@item.NatureOfTransaction</p>
+                                            <p class="card-text"><b>Author: </b>@item.Author</p>
+                                            <p class="card-text"><b>Published Details: </b>@item.PublicationDetails</p>
+                                            <p class="card-text"><b>Publisher: </b>@item.Publisher</p>
+                                            <p class="card-text"><b>Source: </b>@item.Source</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <hr />
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+        <section class="display">
+            <div class="container2">
+            <div class="split-right">
+                <h1> Data Ghala</h1>
+                    <div class="row">
+                        <div class="col-md-6 col-lg-3 d-flex align-items-stretch" data-aos="fade-up">
+                            <div class="icon-box icon-box-pink">
+                                <div class="icon"><i class="bx bx-user"></i></div>
+                                <h4 class="title"><a href="">Individual</a></h4>
+                            </div>
+                        </div>
+                     
+                        <div class="col-md-6 col-lg-3 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="100">
+                            <div class="icon-box icon-box-cyan">
+                                <div class="icon"><i class="bx bx-building-house"></i></div>
+                                <h4 class="title"><a href="">Company</a></h4>
+                            </div>
+                        </div>
+                       
+                        <div class="col-md-6 col-lg-3 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="200">
+                            <div class="icon-box icon-box-green">
+                                <div class="icon"><i class="bx bx-map"></i></div>
+                                <h4 class="title"><a href="">Land</a></h4>
+                            </div>
+                        </div>
+                     
+                        <div class="col-md-6 col-lg-3 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="200">
+                            <div class="icon-box icon-box-blue">
+                                <div class="icon"><i class="bx bx-car"></i></div>
+                                <h4 class="title"><a href="/SubjectData/Display">Machinery</a></h4>
+                            </div>
+                        </div>
+                     
+                        <div class="col-md-6 col-lg-3 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="200">
+                            <div class="icon-box icon-box-blue">
+                                <div class="icon"><i class="bx bx-copyright"></i></div>
+                                <h4 class="title"><a href="">Intellectual Property</a></h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+    </div>
+    
+
+    <!-- Vendor JS Files -->
+    <script src="~/vendor/purecounter/purecounter.js"></script>
+    <script src="~/vendor/aos/aos.js"></script>
+    <script src="~/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="~/vendor/glightbox/js/glightbox.min.js"></script>
+    <script src="~/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+    <script src="~/vendor/swiper/swiper-bundle.min.js"></script>
+    <script src="~/vendor/waypoints/noframework.waypoints.js"></script>
+
+    <!-- Template Main JS File -->
+    <script src="~/js/main.js"></script>
+    @*<script src="~/js/site.js"></script>*@
+</body>
+</html>
