@@ -14,6 +14,13 @@
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Roboto:300,300i,400,400i,500,500i,700,700i&display=swap" rel="stylesheet">
 
+<<<<<<< Updated upstream:DataGhala/Views/SubjectData/Display.cshtml
+=======
+    <!--Font Awesome icons-->
+    @*<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontawesome/fontawesome-free@5.15.4/css/fontawesome.min.css" 
+        integrity="sha384-jLKHWM3JRmfMU0A5x5AkjWkw/EYfGUAGagvnfryNV3F9VqM98XiIH7VBGVoxVSc7" crossorigin="anonymous">*@ 
+
+>>>>>>> Stashed changes:DataGhala2/Views/SubjectData/Display.cshtml
     <!-- Vendor CSS Files -->
     <link href="~/vendor/animate.css/animate.min.css" rel="stylesheet">
     <link href="~/vendor/aos/aos.css" rel="stylesheet">
@@ -38,6 +45,7 @@
             {
                 @foreach (var item in Model)
                 {
+<<<<<<< Updated upstream:DataGhala/Views/SubjectData/Display.cshtml
                     <div class="col-md-12 col-xs-6 border-primary mb-3">
                         <div class="card mb-3" style="max-width: 100%;">
                             <div class="row g-0">
@@ -51,6 +59,24 @@
                                                     <a class="text-white float-right" asp-action="Edit" asp-route-id="@item.Id"><i class="bi bi-pencil-square"></i></a>}
                                             </h2>
                                         </p>
+=======
+                    @foreach (var item in Model)
+                    {
+                        <div class="col-md-12 col-xs-6 border-primary mb-3">
+                            <div class="card mb-3" style="max-width: 100%;">
+                                <div class="row g-0">
+                                    <div class="col-md-12">
+                                        <div class="card-header text-white bg-info">
+                                            <p class="card-text">
+                                                <h2 class="card-title">
+                                                    @item.SubjectName
+                                                    @*@if (User.Identity.IsAuthenticated && User.IsInRole("Admin"))
+                                                    {
+                                                        <a class="text-white float-right" asp-action="Edit" asp-route-id="@item.Id"><i class="bi bi-pencil-square"></i></a>}*@
+                                                </h2>
+                                            </p>
+                                        </div>
+>>>>>>> Stashed changes:DataGhala2/Views/SubjectData/Display.cshtml
                                     </div>
                                 </div>
                                 <div class="col-md-12">
