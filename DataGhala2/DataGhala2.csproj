@@ -7,14 +7,14 @@
   </PropertyGroup>
 
   <ItemGroup>
-<<<<<<< HEAD
+
 =======
     <Compile Remove="Models\MenuModel.cs" />
     <Compile Remove="Models\MenuTab.cs" />
   </ItemGroup>
 
   <ItemGroup>
->>>>>>> dataghalaproj2
+
     <Content Remove="wwwroot\css\style.css" />
     <Content Remove="wwwroot\css\style.css.bak" />
     <Content Remove="wwwroot\img\about.jpg" />
@@ -312,10 +312,10 @@
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="3.1.21" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="3.1.21" />
     <PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.11.1" />
-<<<<<<< HEAD
+
 =======
     <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="3.1.5" />
->>>>>>> dataghalaproj2
+
   </ItemGroup>
 
   <ItemGroup>
@@ -473,11 +473,11 @@
     </Content>
   </ItemGroup>
 
-<<<<<<< HEAD
+
 =======
   <ItemGroup>
     <Service Include="{508349b6-6b84-4df5-91f0-309beebad82d}" />
   </ItemGroup>
 
->>>>>>> dataghalaproj2
+
 </Project>
