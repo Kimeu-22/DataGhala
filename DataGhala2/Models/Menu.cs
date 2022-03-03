@@ -1,9 +1,23 @@
+<<<<<<< HEAD
 ﻿using System.ComponentModel.DataAnnotations;
+=======
+﻿using DataGhala2.Data;
+using System.ComponentModel.DataAnnotations;
+>>>>>>> dataghalaproj2
 
 namespace DataGhala2.Models
 {
     public class Menu
     {
+<<<<<<< HEAD
+=======
+        private readonly ApplicationDbContext _context;
+
+        public Menu(ApplicationDbContext context)
+        {
+            _context = context;  
+        }
+>>>>>>> dataghalaproj2
         
         public int Id { get; set; }
         [StringLength(100)]
@@ -19,5 +33,10 @@ namespace DataGhala2.Models
         public string MenuType {get; set; }
         public int MenuOrder { get; set; }
 
+<<<<<<< HEAD
+=======
+        
+
+>>>>>>> dataghalaproj2
     }
 }

@@ -93,7 +93,11 @@ namespace DataGhala2.Data.Migrations
                     b.ToTable("Menus");
                 });
 
+<<<<<<< HEAD
             modelBuilder.Entity("DataGhala2.Models.Role", b =>
+=======
+            modelBuilder.Entity("DataGhala2.Models.Right", b =>
+>>>>>>> dataghalaproj2
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
